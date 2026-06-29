@@ -452,7 +452,7 @@ class DeliveryProvider(Base):
 # =========================
 
 class InventoryLocation(Base):
-    __tablename__ = "inventory_locations"
+    __tablename__ = "inventory_location"
 
     location_id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     name = Column(String(100), nullable=False)
@@ -474,7 +474,7 @@ class InventoryStock(Base):
     )
     location_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("inventory_locations.location_id", ondelete="CASCADE"),
+        ForeignKey("inventory_location.location_id", ondelete="CASCADE"),
         primary_key=True,
     )
     qty_available = Column(Integer, nullable=False, default=0)
@@ -485,7 +485,7 @@ class InventoryStock(Base):
 
 
 class InventoryMovement(Base):
-    __tablename__ = "inventory_movements"
+    __tablename__ = "inventory_movement"
 
     movement_id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     variant_id = Column(
@@ -495,7 +495,7 @@ class InventoryMovement(Base):
     )
     location_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("inventory_locations.location_id", ondelete="RESTRICT"),
+        ForeignKey("inventory_location.location_id", ondelete="RESTRICT"),
         nullable=False,
     )
     movement_type = Column(String(50), nullable=False)
@@ -506,7 +506,7 @@ class InventoryMovement(Base):
 
 
 class StockReservation(Base):
-    __tablename__ = "stock_reservations"
+    __tablename__ = "stock_reservation"
 
     reservation_id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     variant_id = Column(
@@ -516,7 +516,7 @@ class StockReservation(Base):
     )
     location_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("inventory_locations.location_id", ondelete="CASCADE"),
+        ForeignKey("inventory_location.location_id", ondelete="CASCADE"),
         nullable=False,
     )
     cart_id = Column(
